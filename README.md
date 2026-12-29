@@ -52,9 +52,21 @@ matches, so this tool writes IP addresses. Give devices a static DHCP reservatio
 after an address change a client is wrong until the next run.
 
 ## Requirements
-- A Keenetic router with KeeneticOS 4 or 5 (tested on 5.2.1, aarch64).
+- A Keenetic router with KeeneticOS 4 or 5 (see [Tested on](#tested-on)).
 - [Entware](https://help.keenetic.com/hc/en-us/articles/360021214160) with the `cron` package.
-- AdGuard Home reachable from the router (tested with v1.0.3 running on it).
+- AdGuard Home reachable from the router.
+
+## Tested on
+| | |
+|---|---|
+| Router | Keenetic Ultra (KN-1811), aarch64 |
+| Firmware | KeeneticOS 5.2.1 (5.02.C.1.0-1) |
+| Binary | `linux_arm64`, run through Entware |
+| AdGuard Home | v1.0.3 on the router itself, not acting as the DHCP server |
+
+The `mips`, `mipsle` and `armv7` binaries and KeeneticOS 4 have **not** been tested on hardware:
+the binaries are only built. If you try one, please
+[open an issue](https://github.com/Disaxy/keenetic-adguard-sync/issues) with the result.
 
 ## Install
 All commands run on the router over SSH unless said otherwise.
@@ -186,8 +198,7 @@ used there. Until then the tool stops with an error rather than breaking the gro
 ## Contributing
 Issues and pull requests are welcome. `make check` runs the format check, vet and tests;
 `make build` builds the arm64 binary. CI also runs golangci-lint. Keep it small, keep it on the
-standard library, and use made-up device data in tests (`192.168.1.x`, `02:00:00:…`). Reports from
-mips and armv7 routers are especially useful: those binaries are built but not tested on hardware.
+standard library, and use made-up device data in tests (`192.168.1.x`, `02:00:00:…`).
 
 ## License
 [MIT](LICENSE)
