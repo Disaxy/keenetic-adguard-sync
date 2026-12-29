@@ -1,0 +1,21 @@
+version: 2
+
+builds:
+  - env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    ldflags: [-s -w]
+    goos: [linux]
+    goarch: [amd64, arm64, arm, mips, mipsle]
+    goarm: ["7"]
+    gomips: [softfloat]
+
+archives:
+  # No version in the name, so that releases/latest/download/<name> works.
+  - name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}{{ with .Arm }}v{{ . }}{{ end }}"
+    files: [LICENSE, README.md, README.ru.md, deploy/*]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github

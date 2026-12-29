@@ -1,0 +1,7 @@
+{
+  "adguard_url": "http://192.168.1.1:3000",
+  "username": "keenetic-sync",
+  "password": "change-me",
+  "groups": ["Kids"],
+  "exclude_segments": []
+}
